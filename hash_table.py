@@ -22,3 +22,12 @@ class PackageHashTable:
                 return
 
         bucket.append((package_id, record))
+
+    def lookup(self, package_id):
+        bucket = self.buckets[package_id % len(self.buckets)]
+
+        for stored_id, record in bucket:
+            if stored_id == package_id:
+                return record
+
+        return None
